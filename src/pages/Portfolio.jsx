@@ -5,6 +5,7 @@ import Footer from '../components/Footer';
 
 const projects = {
     websites: [
+        { title: 'Sikologia', img: `${import.meta.env.BASE_URL}images/SIkologia.jpeg`, desc: 'Dr. Nadia Ver 2 — High-end UI/UX...', tags: ['UX Research', 'Figma'], link: '/portfolio/sikologia' },
         { title: 'One.com Templates', img: `${import.meta.env.BASE_URL}images/onecom-templates.webp`, desc: 'Responsive website templates...', tags: ['UI Design', 'Web Development'], link: '/portfolio/onecom' },
         { title: 'IPSEOS', img: `${import.meta.env.BASE_URL}images/ipseos.webp`, desc: 'High-impact digital solutions...', tags: ['Figma', 'UI Design'], link: '/portfolio/ipseos' },
         { title: 'E-SoftSat', img: `${import.meta.env.BASE_URL}images/esoftsat.webp`, desc: 'Specialized technical operations...', tags: ['Web Development', 'PHP'], link: '/portfolio/softsat' },
