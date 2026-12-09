@@ -107,27 +107,6 @@ const About = () => {
                         </div>
                     </div>
 
-                    {/* Masters Leadership & Prayana */}
-                    <div className="md:col-span-6 bento-card p-8 border border-gray-100 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
-                        <div className="md:col-span-2">
-                            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2">Campus Leadership</p>
-                            <h2 className="text-2xl font-bold text-black mb-4">Association Secretary &amp; Prayana</h2>
-                            <p className="text-sm text-gray-500 leading-relaxed mb-4">
-                                During my Master of Computer Applications (MCA) at the NCERC,University of Calicut, I was elected as the <span className="text-black font-medium">Association Secretary</span>. It was a great opportunity to represent my department, coordinate student teams, and manage campus activities.
-                            </p>
-                            <p className="text-sm text-gray-500 leading-relaxed">
-                                One of my proudest achievements during this time was successfully organizing <span className="text-black font-medium">Prayana</span>, our inter-college meet. From planning schedules and coordinating with participating colleges to managing volunteers and event execution on the ground, leading Prayana taught me teamwork, calm problem-solving, and leadership under pressure.
-                            </p>
-                        </div>
-                        <div className="aspect-video md:aspect-[4/3] rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
-                            <img
-                                src={`${import.meta.env.BASE_URL}images/about-prayana.jpg`}
-                                alt="Prayana Inter-College Meet (Placeholder)"
-                                className="w-full h-full object-cover"
-                            />
-                        </div>
-                    </div>
-
                     {/* Education */}
                     <div className="md:col-span-3 bento-card p-8 border border-gray-100 rounded-2xl">
                         <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-4">Education</p>
@@ -172,6 +151,27 @@ const About = () => {
                         <Link to="/experience" className="inline-block mt-6 text-sm font-bold text-[#111] hover:border-b hover:border-[#111] pb-1 transition-all self-start">
                             Full Experience Details <span>→</span>
                         </Link>
+                    </div>
+
+                    {/* Masters Leadership & Prayana */}
+                    <div className="md:col-span-6 bento-card p-8 border border-gray-100 rounded-2xl grid grid-cols-1 md:grid-cols-3 gap-8 items-center">
+                        <div className="md:col-span-2">
+                            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2">Campus Leadership</p>
+                            <h2 className="text-2xl font-bold text-black mb-4">Association Secretary &amp; Prayana</h2>
+                            <p className="text-sm text-gray-500 leading-relaxed mb-4">
+                                During my Master of Computer Applications (MCA) at the NCERC,University of Calicut, I was elected as the <span className="text-black font-medium">Association Secretary</span>. It was a great opportunity to represent my department, coordinate student teams, and manage campus activities.
+                            </p>
+                            <p className="text-sm text-gray-500 leading-relaxed">
+                                One of my proudest achievements during this time was successfully organizing <span className="text-black font-medium">Prayana</span>, our inter-college meet. From planning schedules and coordinating with participating colleges to managing volunteers and event execution on the ground, leading Prayana taught me teamwork, calm problem-solving, and leadership under pressure.
+                            </p>
+                        </div>
+                        <div className="aspect-video md:aspect-[4/3] rounded-xl overflow-hidden border border-gray-100 bg-gray-50">
+                            <img
+                                src={`${import.meta.env.BASE_URL}images/about-prayana.jpg`}
+                                alt="Prayana Inter-College Meet (Placeholder)"
+                                className="w-full h-full object-cover"
+                            />
+                        </div>
                     </div>
 
                     {/* Hobbies */}
