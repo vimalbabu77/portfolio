@@ -9,6 +9,18 @@ const Home = () => {
             <main className="pt-32 pb-20 px-6 max-w-6xl mx-auto">
                 <div className="grid grid-cols-1 md:grid-cols-6 gap-12">
 
+                    {/* About Card */}
+                    <Link to="/about" className="md:col-span-2 bento-card border border-gray-100 rounded-2xl group relative overflow-hidden flex flex-col justify-end p-8 min-h-[300px]">
+                        <div className="absolute inset-0 z-0">
+                            <img src={`${import.meta.env.BASE_URL}images/profile-vimal.png`} alt="Vimal Babu" className="w-full h-full object-cover opacity-80 grayscale group-hover:opacity-100 group-hover:grayscale-0 transition-all duration-500" />
+                            <div className="absolute inset-0 bg-black/20"></div>
+                        </div>
+                        <div className="relative z-10">
+                            <h2 className="text-2xl font-bold text-white mb-1">About Me</h2>
+                            <p className="text-sm text-white/90">Read my story and journey.</p>
+                        </div>
+                    </Link>
+
                     {/* Hero Section */}
                     <div className="md:col-span-4 bento-card p-8 border border-gray-100 rounded-2xl flex flex-col justify-between min-h-[300px]">
                         <div>
@@ -32,18 +44,6 @@ const Home = () => {
                         </div>
                     </div>
 
-                    {/* About Card */}
-                    <Link to="/about" className="md:col-span-2 bento-card border border-gray-100 rounded-2xl group relative overflow-hidden flex flex-col justify-end p-8">
-                        <div className="absolute inset-0 z-0">
-                            <img src={`${import.meta.env.BASE_URL}images/VML.jpg`} alt="Vimal Babu" className="w-full h-full object-cover opacity-80 group-hover:opacity-100 transition-opacity duration-500" />
-                            <div className="absolute inset-0 bg-black/20"></div>
-                        </div>
-                        <div className="relative z-10">
-                            <h2 className="text-2xl font-bold text-white mb-1">About Me</h2>
-                            <p className="text-sm text-white/90">Read my story and journey.</p>
-                        </div>
-                    </Link>
-
                     {/* Core Skills */}
                     <div className="md:col-span-6 bento-card p-8 border border-gray-100 rounded-2xl">
                         <h2 className="text-lg font-bold mb-6 text-[#111]">Core Skills</h2>
@@ -60,7 +60,11 @@ const Home = () => {
                                 { name: 'After Effects', icon: `${import.meta.env.BASE_URL}images/after-effects.png` },
                                 { name: 'XD', icon: `${import.meta.env.BASE_URL}images/xd.png` },
                                 { name: 'Git', icon: 'https://cdn.simpleicons.org/git/000' },
-                                { name: 'WordPress', icon: 'https://cdn.simpleicons.org/wordpress/000' }
+                                { name: 'WordPress', icon: 'https://cdn.simpleicons.org/wordpress/000' },
+                                { name: 'Gemini API', icon: 'https://cdn.simpleicons.org/googlegemini/000' },
+                                { name: 'AI Template Dev', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M12 3l1.9 4.9L19 9.8l-4.9 1.9L12 16.6l-1.9-4.9L5 9.8l4.9-1.9L12 3z'/%3E%3Cpath d='M19 16l.9 2.1L22 19l-2.1.9L19 22l-.9-2.1L16 19l2.1-.9L19 16z'/%3E%3C/svg%3E" },
+                                { name: 'Prompt Engineering', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='4 17 10 11 4 5'/%3E%3Cline x1='12' y1='19' x2='20' y2='19'/%3E%3C/svg%3E" },
+                                { name: 'AI Workflows', icon: "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='3' y='3' width='6' height='6' rx='1'/%3E%3Crect x='15' y='3' width='6' height='6' rx='1'/%3E%3Crect x='9' y='15' width='6' height='6' rx='1'/%3E%3Cpath d='M6 9v3a1 1 0 0 0 1 1h10a1 1 0 0 0 1-1V9'/%3E%3Cpath d='M12 13v2'/%3E%3C/svg%3E" }
                             ].map(skill => (
                                 <div key={skill.name} className="flex items-center gap-2 px-4 py-2 rounded-full bg-gray-50 border border-gray-100">
                                     <img src={skill.icon} alt={skill.name} className="w-5 h-5 object-contain" />

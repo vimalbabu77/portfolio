@@ -7,9 +7,11 @@ const Header = () => {
 
     const navItems = [
         { name: 'Home', path: '/' },
+        { name: 'About', path: '/about' },
         { name: 'Portfolio', path: '/portfolio' },
         { name: 'Skills', path: '/skills' },
         { name: 'Experience', path: '/experience' },
+        { name: 'Education', path: '/education' },
         { name: 'Contact', path: '/contact' }
     ];
 

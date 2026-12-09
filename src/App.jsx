@@ -1,6 +1,8 @@
 import { BrowserRouter as Router, Routes, Route } from 'react-router-dom';
 import Portfolio from './pages/Portfolio';
 import Home from './pages/Home';
+import About from './pages/About';
+import Education from './pages/Education';
 import Skills from './pages/Skills';
 import Experience from './pages/Experience';
 import Contact from './pages/Contact';
@@ -22,6 +24,8 @@ const App = () => {
         <Router basename="/portfolio/">
             <Routes>
                 <Route path="/" element={<Home />} />
+                <Route path="/about" element={<About />} />
+                <Route path="/education" element={<Education />} />
                 <Route path="/portfolio" element={<Portfolio />} />
                 <Route path="/portfolio/onecom" element={<ProjectOneCom />} />
                 <Route path="/portfolio/ipseos" element={<ProjectIpseos />} />
