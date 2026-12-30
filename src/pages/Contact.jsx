@@ -1,7 +1,61 @@
+import { useEffect, useState } from 'react';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
 const Contact = () => {
+    const [status, setStatus] = useState('idle'); // 'idle' | 'submitting' | 'success' | 'error'
+    const [errorMessage, setErrorMessage] = useState('');
+
+    useEffect(() => {
+        const existingScript = document.querySelector('script[src="https://web3forms.com/client/script.js"]');
+        if (!existingScript) {
+            const script = document.createElement('script');
+            script.src = 'https://web3forms.com/client/script.js';
+            script.async = true;
+            script.defer = true;
+            document.body.appendChild(script);
+        }
+    }, []);
+
+    const handleSubmit = async (e) => {
+        e.preventDefault();
+        setErrorMessage('');
+
+        const form = e.target;
+        const formData = new FormData(form);
+
+        if (!formData.get('h-captcha-response')) {
+            setStatus('error');
+            setErrorMessage('Please complete the captcha verification before sending.');
+            return;
+        }
+
+        setStatus('submitting');
+        formData.append('access_key', '250f8e8d-d795-4839-b1c6-dcadbc856233');
+        formData.append('subject', 'New Contact Message from Portfolio');
+        formData.append('from_name', 'Vimal Babu Portfolio');
+
+        try {
+            const response = await fetch('https://api.web3forms.com/submit', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await response.json();
+
+            if (data.success) {
+                setStatus('success');
+                form.reset();
+                window.hcaptcha?.reset();
+            } else {
+                setStatus('error');
+                setErrorMessage(data.message || 'Something went wrong. Please try again.');
+            }
+        } catch {
+            setStatus('error');
+            setErrorMessage('Network error. Please check your connection and try again.');
+        }
+    };
+
     return (
         <div className="bg-white text-[#111]">
             <Header />
@@ -54,11 +108,13 @@ const Contact = () => {
                             </div>
                         </div>
                     </div>
-                    
+
                     {/* Contact Form */}
                     <div className="bento-card p-8 border border-gray-100 rounded-2xl">
                         <h3 className="text-xl font-bold mb-6 text-black border-b border-gray-100 pb-2">Send a Message</h3>
-                        <form action="mailto:vimalbabu77@gmail.com" method="post" encType="text/plain" className="space-y-4">
+                        <form onSubmit={handleSubmit} className="space-y-4">
+                            <input type="checkbox" name="botcheck" className="hidden" tabIndex="-1" autoComplete="off" />
+
                             <div>
                                 <label htmlFor="name" className="block text-xs font-semibold text-gray-500 uppercase tracking-widest mb-1">Name</label>
                                 <input type="text" id="name" name="name" className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-black transition-colors" required />
@@ -75,8 +131,26 @@ const Contact = () => {
                                 <label htmlFor="message" className="block text-xs font-semibold text-gray-500 uppercase tracking-widest mb-1">Message</label>
                                 <textarea id="message" name="message" rows="4" className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:outline-none focus:border-black transition-colors" required></textarea>
                             </div>
-                            <button type="submit" className="w-full bg-black text-white py-3 rounded-lg font-bold hover:bg-gray-800 transition-colors">
-                                Send Message
+
+                            <div className="h-captcha" data-captcha="true"></div>
+
+                            {status === 'success' && (
+                                <p className="text-sm font-medium text-emerald-600 bg-emerald-50 border border-emerald-100 rounded-lg px-4 py-3">
+                                    Message sent successfully! Thank you for reaching out.
+                                </p>
+                            )}
+                            {status === 'error' && (
+                                <p className="text-sm font-medium text-red-600 bg-red-50 border border-red-100 rounded-lg px-4 py-3">
+                                    {errorMessage}
+                                </p>
+                            )}
+
+                            <button
+                                type="submit"
+                                disabled={status === 'submitting'}
+                                className="w-full bg-black text-white py-3 rounded-lg font-bold hover:bg-gray-800 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
+                            >
+                                {status === 'submitting' ? 'Sending...' : 'Send Message'}
                             </button>
                         </form>
                     </div>
