@@ -24,34 +24,34 @@ const About = () => {
 
     const experienceSummary = [
         {
-            company: 'one.com',
-            role: 'Web Developer & Internal IT Administrator',
-            period: 'Sep 2023 – Present | Dubai, UAE',
-            summary: 'Building AI-ready website templates, turning Figma designs into production code, serving as Scrum Master, and managing internal IT.'
+            company: 'group.ONE / one.com',
+            role: 'Internal IT Administrator & Web Developer',
+            period: 'Sep 2023 – Dec 2026 | Dubai, UAE',
+            summary: 'Built 20+ Website Builder templates (Figma, Mixpanel, LTR/RTL) and served as primary SPOC (~70 users) across ServiceNow/Zendesk, M365, AD, and endpoints.'
         },
         {
-            company: 'GlobalTT (E-SoftSat)',
-            role: 'UI/UX Developer & Web Developer',
-            period: 'Jan 2019 – Aug 2023',
-            summary: 'Designed and built corporate websites, press-ready brochures, exhibition creatives, and managed hosting and DNS.'
+            company: 'GlobalTT / ESOFTSAT DMCC',
+            role: 'IT Support & Web Developer',
+            period: 'Jan 2019 – Aug 2023 | UAE',
+            summary: 'Delivered WordPress, SEO/Google Ads, and exhibition creatives (flyers, UI) alongside remote/on-site IT, AD, and GITEX/CABSAT/DIHAD/Abu Dhabi Boat Show support.'
         },
         {
             company: 'Awawdeh Auto Spare Parts',
-            role: 'Web Developer',
-            period: 'Apr 2018 – Jan 2019',
-            summary: 'Developed and maintained WordPress websites, performance optimization, and SEO improvements.'
+            role: 'IT Coordinator & Web Developer',
+            period: 'Apr 2018 – Jan 2019 | Sharjah, UAE',
+            summary: 'Built and maintained the e-commerce site, SEO, and campaign creatives while supporting local IT, ERP backups, security hardware, and LAN/Wi-Fi.'
         },
         {
-            company: 'Bharati Information Technologies',
+            company: 'Bharathi Information Technologies Pvt. Ltd.',
             role: 'UI Developer',
-            period: 'Oct 2016 – Dec 2017',
-            summary: 'Built responsive UI components and improved web usability with the development team.'
+            period: 'Oct 2016 – Dec 2017 | Kochi, India',
+            summary: 'Engineered responsive sites, WordPress builds, and admin UIs (HTML/CSS/Sass/JS/Bootstrap, cPanel) with deployment and Adobe asset support.'
         },
         {
-            company: 'PK DAS Institute of Medical Science',
-            role: 'System Analyst',
-            period: 'Aug 2015 – Oct 2016',
-            summary: 'Managed institutional web platforms, system documentation, and technical coordination.'
+            company: 'Nehru Group / PK DAS Institute of Medical Science',
+            role: 'System Analyst (Software & Hardware)',
+            period: 'Aug 2015 – Oct 2016 | Palakkad, India',
+            summary: 'Managed institutional web/UI updates alongside HMS, patient portals, Windows Server, backups, CCTV/phone support, and staff training.'
         }
     ];
 

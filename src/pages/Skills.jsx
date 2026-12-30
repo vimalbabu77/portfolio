@@ -87,6 +87,36 @@ const Skills = () => {
                 { name: 'SEO & Performance', level: 85 },
             ]
         },
+        {
+            title: 'IT Service Management',
+            skills: [
+                { name: 'ITIL® Foundation v5', level: 95 },
+                { name: 'ServiceNow', level: 90 },
+                { name: 'Zendesk', level: 90 },
+                { name: 'Snipe-IT / CMDB', level: 90 },
+                { name: 'KEDB & Incident / Change Mgmt', level: 90 },
+                { name: 'Staff Onboarding & Docs', level: 95 },
+            ]
+        },
+        {
+            title: 'M365, Identity & Endpoints',
+            skills: [
+                { name: 'M365 / Exchange / SharePoint / OneDrive', level: 90 },
+                { name: 'Active Directory & GPOs', level: 90 },
+                { name: 'Microsoft Entra ID', level: 85 },
+                { name: 'Microsoft Intune', level: 85 },
+                { name: 'SCCM & RDP', level: 85 },
+            ]
+        },
+        {
+            title: 'OS & Networking',
+            skills: [
+                { name: 'Windows Server & Windows 10/11', level: 95 },
+                { name: 'macOS & Linux', level: 85 },
+                { name: 'LAN / WAN / Wi-Fi / VPN', level: 90 },
+                { name: 'FortiGate & UniFi (Lab / Transferable)', level: 80 },
+            ]
+        },
     ];
 
     return (

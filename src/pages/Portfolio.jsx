@@ -1,5 +1,5 @@
-import { useState } from 'react';
-import { Link } from 'react-router-dom';
+import { useEffect, useState } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Header from '../components/Header';
 import Footer from '../components/Footer';
 
@@ -78,16 +78,70 @@ const projects = {
             { title: 'Wifi Point to Point 2', img: `${import.meta.env.BASE_URL}Graphics/Graphics/WIFI_Point_to_Point_2-01.webp` },
             { title: 'Wifi Point to Point Demo', img: `${import.meta.env.BASE_URL}Graphics/Graphics/WIFI_Point_to_Point_demo-01.webp` },
         ]
-    }
+    },
+    itops: [
+        {
+            title: 'group.ONE / one.com',
+            meta: 'Sep 2023 – Dec 2026 • Dubai, UAE',
+            img: `${import.meta.env.BASE_URL}images/onecom_logo.jpg`,
+            isLogoThumb: true,
+            desc: 'Primary SPOC for ~70 internal users; L1/L2 incident triage, endpoint staging, CMDB tracking, and Copenhagen engineering liaison.',
+            tags: ['ServiceNow', 'Zendesk', 'M365 & AD', 'Intune / SCCM', 'Snipe-IT CMDB'],
+            link: '/it-operations/one-com'
+        },
+        {
+            title: 'GlobalTT / ESOFTSAT DMCC',
+            meta: 'Jan 2019 – Aug 2023 • Dubai, UAE',
+            img: `${import.meta.env.BASE_URL}images/GTT.png`,
+            isLogoThumb: true,
+            desc: 'Network & OS diagnostics, M365/AD governance, runbooks, and live IT operations for major Dubai & Abu Dhabi exhibitions.',
+            tags: ['M365 & AD', 'Network Diagnostics', 'Runbooks', 'Exhibition IT'],
+            link: '/it-operations/globaltt'
+        },
+        {
+            title: 'Awawdeh Auto Spare Parts',
+            meta: 'Apr 2018 – Jan 2019 • Sharjah, UAE',
+            img: `${import.meta.env.BASE_URL}images/awawdeh.jpg`,
+            isLogoThumb: true,
+            desc: 'Local IT infrastructure, ERP backup servers, security systems, LAN/Wi-Fi, and rapid hardware/software fault resolution.',
+            tags: ['ERP Backups', 'LAN / Wi-Fi', 'Security Systems', 'Hardware Support'],
+            link: '/it-operations/awawdeh'
+        },
+        {
+            title: 'Nehru Group / PK DAS Institute of Medical Science',
+            meta: 'Aug 2015 – Oct 2016 • Palakkad, India',
+            img: `${import.meta.env.BASE_URL}images/PKDIMS.jpg`,
+            isLogoThumb: true,
+            desc: 'Hospital Management System (HMS) & patient portal operations, Windows Server infrastructure, backups, CCTV/telephony, and staff training.',
+            tags: ['HMS Operations', 'Windows Server', 'Backups & Access', 'CCTV / Telephony'],
+            link: '/it-operations/pkdas'
+        }
+    ]
 };
 
 const Portfolio = () => {
-    const [activeTab, setActiveTab] = useState('websites');
+    const [searchParams, setSearchParams] = useSearchParams();
+    const initialTab = searchParams.get('tab');
+    const validTabs = ['websites', 'uiux', 'itops', 'animation', 'brochure', 'logos'];
+    const [activeTab, setActiveTab] = useState(validTabs.includes(initialTab) ? initialTab : 'websites');
     const [modalContent, setModalContent] = useState(null);
+
+    useEffect(() => {
+        const paramTab = searchParams.get('tab');
+        if (paramTab && validTabs.includes(paramTab) && paramTab !== activeTab) {
+            setActiveTab(paramTab);
+        }
+    }, [searchParams]);
+
+    const handleTabChange = (tabId) => {
+        setActiveTab(tabId);
+        setSearchParams(tabId === 'websites' ? {} : { tab: tabId }, { replace: true });
+    };
 
     const tabs = [
         { id: 'websites', name: 'Websites & Templates' },
         { id: 'uiux', name: 'UI UX Projects' },
+        { id: 'itops', name: 'IT Operations & Support' },
         { id: 'animation', name: 'Animation & Video Projects' },
         { id: 'brochure', name: 'Brochure and Flyers' },
         { id: 'logos', name: 'Logos and Graphics' },
@@ -112,23 +166,46 @@ const Portfolio = () => {
     };
 
     const renderCard = (project, idx) => {
+        const handleCardClick = (e) => {
+            if (project.video) { e.preventDefault(); setModalContent({ type: 'video', src: project.video }); }
+            else if (project.file) { e.preventDefault(); setModalContent({ type: 'file', src: project.file }); }
+            else if (project.caseStudy) { e.preventDefault(); setModalContent({ type: 'caseStudy', project }); }
+            else if (!project.link) { e.preventDefault(); setModalContent({ type: 'image', src: project.img }); }
+        };
+
         const CardContent = (
             <>
-                <div className="aspect-video bg-black rounded-xl overflow-hidden mb-6 relative cursor-pointer" onClick={(e) => { 
-                    if (project.video) { e.preventDefault(); setModalContent({ type: 'video', src: project.video }); }
-                    else if (project.file) { e.preventDefault(); setModalContent({ type: 'file', src: project.file }); }
-                    else if (!project.link) { e.preventDefault(); setModalContent({ type: 'image', src: project.img }); }
-                    // If project.link exists and no video/file, we don't call preventDefault, allowing Link to handle it
-                }}>
-                    <img src={project.img} alt={project.title} className="w-full h-full object-cover group-hover:opacity-80 transition-opacity" />
-                    {(project.video || project.file || !project.link) && (
-                        <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all">
-                            <i className={`fa-solid ${project.video ? 'fa-play' : 'fa-expand'} text-white text-4xl`}></i>
-                        </div>
+                <div>
+                    <div
+                        className={`aspect-video ${project.isLogoThumb ? 'bg-gray-50 border border-gray-100' : 'bg-black'} rounded-xl overflow-hidden mb-6 relative cursor-pointer`}
+                        onClick={handleCardClick}
+                    >
+                        <img
+                            src={project.img}
+                            alt={project.title}
+                            className={`w-full h-full ${project.isLogoThumb ? 'object-contain p-6' : 'object-cover'} group-hover:opacity-80 transition-opacity`}
+                        />
+                        {(project.video || project.file || !project.link) && (
+                            <div className="absolute inset-0 flex items-center justify-center bg-black/40 group-hover:bg-black/20 transition-all opacity-0 group-hover:opacity-100">
+                                <i className={`fa-solid ${project.video ? 'fa-play' : 'fa-expand'} text-white text-4xl`}></i>
+                            </div>
+                        )}
+                    </div>
+                    {project.meta && (
+                        <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-1.5">{project.meta}</p>
                     )}
+                    <h2 className="text-xl font-bold text-black mb-2">{project.title}</h2>
+                    {project.desc && <p className="text-sm text-gray-500 leading-relaxed">{project.desc}</p>}
                 </div>
-                <h2 className="text-xl font-bold text-black mb-2">{project.title}</h2>
-                {project.desc && <p className="text-sm text-gray-500 leading-relaxed">{project.desc}</p>}
+                {project.tags && project.tags.length > 0 && (
+                    <div className="flex flex-wrap gap-1.5 mt-4 pt-4 border-t border-gray-50">
+                        {project.tags.map((tag, tIdx) => (
+                            <span key={tIdx} className="px-2.5 py-1 rounded-full bg-gray-50 border border-gray-100 text-[10px] font-medium text-gray-600">
+                                {tag}
+                            </span>
+                        ))}
+                    </div>
+                )}
             </>
         );
 
@@ -137,7 +214,11 @@ const Portfolio = () => {
                 {CardContent}
             </Link>
         ) : (
-            <div key={idx} className="bento-card p-8 border border-gray-100 rounded-2xl group flex flex-col justify-between overflow-hidden">
+            <div
+                key={idx}
+                onClick={project.caseStudy ? () => setModalContent({ type: 'caseStudy', project }) : undefined}
+                className={`bento-card p-8 border border-gray-100 rounded-2xl group flex flex-col justify-between overflow-hidden ${project.caseStudy ? 'cursor-pointer' : ''}`}
+            >
                 {CardContent}
             </div>
         );
@@ -148,29 +229,72 @@ const Portfolio = () => {
             <Header />
             <main className="pt-32 pb-20 px-6 max-w-6xl mx-auto">
                 <header className="mb-16">
-                    <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-2 uppercase">Selected <span className="text-gray-400 font-light">Projects</span></h1>
+                    <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight mb-4 uppercase">Selected <span className="text-gray-400 font-light">Projects</span></h1>
+                    <div className="flex flex-wrap items-center gap-4 text-xs font-semibold text-gray-500">
+                        <Link to="/web-ai-engineering" className="px-3.5 py-1.5 rounded-full border border-gray-200 hover:border-black hover:text-black transition-colors">
+                            Web &amp; AI Engineering Track →
+                        </Link>
+                        <Link to="/it-operations-support" className="px-3.5 py-1.5 rounded-full border border-gray-200 hover:border-black hover:text-black transition-colors">
+                            IT Operations &amp; Support Track →
+                        </Link>
+                    </div>
                 </header>
 
-                <div className="flex flex-wrap gap-4 mb-12 border-b border-gray-100 pb-4">
+                <div role="tablist" aria-label="Portfolio categories" className="flex flex-wrap gap-4 mb-12 border-b border-gray-100 pb-4">
                     {tabs.map(tab => (
-                        <button key={tab.id} onClick={() => setActiveTab(tab.id)} className={`text-sm font-bold pb-4 border-b-2 ${activeTab === tab.id ? 'border-black' : 'border-transparent text-gray-400'}`}>
+                        <button
+                            key={tab.id}
+                            type="button"
+                            role="tab"
+                            id={`tab-${tab.id}`}
+                            aria-selected={activeTab === tab.id}
+                            aria-controls="portfolio-tabpanel"
+                            onClick={() => handleTabChange(tab.id)}
+                            className={`text-sm font-bold pb-4 border-b-2 transition-colors ${activeTab === tab.id ? 'border-black text-black' : 'border-transparent text-gray-400 hover:text-gray-600'}`}
+                        >
                             {tab.name}
                         </button>
                     ))}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                <div role="tabpanel" id="portfolio-tabpanel" aria-labelledby={`tab-${activeTab}`} className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                     {renderProjects()}
                 </div>
             </main>
             <Footer />
 
             {modalContent && (
-                <div className="fixed inset-0 bg-white z-50 flex items-center justify-center p-4">
-                    <button onClick={() => setModalContent(null)} className="absolute top-4 right-4 text-black text-3xl">&times;</button>
+                <div className="fixed inset-0 bg-white/95 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+                    <button onClick={() => setModalContent(null)} aria-label="Close modal" className="absolute top-6 right-6 text-black text-3xl leading-none">&times;</button>
                     {modalContent.type === 'video' && <video src={modalContent.src} controls className="max-w-4xl w-full rounded-xl" autoPlay />}
-                    {modalContent.type === 'file' && <iframe src={modalContent.src} className="max-w-4xl w-full h-[80vh] rounded-xl border border-gray-100" />}
-                    {modalContent.type === 'image' && <img src={modalContent.src} className="max-w-4xl w-full rounded-xl border border-gray-100" />}
+                    {modalContent.type === 'file' && <iframe src={modalContent.src} title="Project document" className="max-w-4xl w-full h-[80vh] rounded-xl border border-gray-100" />}
+                    {modalContent.type === 'image' && <img src={modalContent.src} alt="Project preview" className="max-w-4xl w-full rounded-xl border border-gray-100" />}
+                    {modalContent.type === 'caseStudy' && (
+                        <div className="max-w-2xl w-full bg-white border border-gray-100 rounded-2xl p-8 shadow-sm max-h-[85vh] overflow-y-auto">
+                            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-2">
+                                {modalContent.project.caseStudy.period} • {modalContent.project.caseStudy.location}
+                            </p>
+                            <h2 className="text-2xl font-bold text-black mb-1">{modalContent.project.title}</h2>
+                            <p className="text-sm font-medium text-gray-500 mb-6">{modalContent.project.caseStudy.role}</p>
+                            <p className="text-sm text-gray-600 leading-relaxed mb-6">{modalContent.project.caseStudy.summary}</p>
+                            <p className="text-[10px] font-semibold uppercase tracking-widest text-gray-400 mb-3">Key Operations &amp; Deliverables</p>
+                            <ul className="text-sm text-gray-500 space-y-2.5 leading-relaxed mb-6">
+                                {modalContent.project.caseStudy.highlights.map((item, hIdx) => (
+                                    <li key={hIdx} className="flex items-start">
+                                        <span className="mr-2 text-black">•</span>
+                                        <span>{item}</span>
+                                    </li>
+                                ))}
+                            </ul>
+                            <div className="flex flex-wrap gap-2 pt-4 border-t border-gray-100">
+                                {modalContent.project.tags.map((tag, tIdx) => (
+                                    <span key={tIdx} className="px-3 py-1 rounded-full bg-gray-50 border border-gray-100 text-xs font-medium text-gray-600">
+                                        {tag}
+                                    </span>
+                                ))}
+                            </div>
+                        </div>
+                    )}
                 </div>
             )}
         </div>
